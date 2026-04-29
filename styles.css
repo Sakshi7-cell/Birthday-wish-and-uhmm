@@ -1,0 +1,166 @@
+@import "tailwindcss" source("../");
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* ── Proposal animations ── */
+
+@keyframes float-heart {
+  0%   { transform: translateY(0) scale(1) rotate(var(--r, 0deg)); opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1.3) rotate(calc(var(--r, 0deg) + 360deg)); opacity: 0; }
+}
+
+@keyframes petal-fall {
+  0%   { transform: translateY(-60px) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(540deg); opacity: 0; }
+}
+
+@keyframes text-rise {
+  0%   { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-bloom {
+  0%   { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+  100% { opacity: 1; transform: scale(1);    filter: blur(0); }
+}
+
+@keyframes ring-draw {
+  0%   { stroke-dashoffset: 440; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes ring-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px #d4af6a) drop-shadow(0 0 12px rgba(212,175,106,0.4)); }
+  50%       { filter: drop-shadow(0 0 14px #ffd070) drop-shadow(0 0 28px rgba(255,208,112,0.6)); }
+}
+
+@keyframes sparkle-pop {
+  0%   { transform: scale(0) rotate(0deg);   opacity: 0; }
+  50%  { transform: scale(1.2) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes diamond-reveal {
+  0%   { transform: scale(0) rotate(-45deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.95) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.18); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.14); }
+  70%       { transform: scale(1); }
+}
+
+@keyframes yes-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes celebration-ring {
+  0%   { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+@keyframes burst-particle {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--bx, 80px), var(--by, -80px)) scale(0); opacity: 0; }
+}
+
+@keyframes tap-ripple {
+  0%   { transform: scale(0.6); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-12px) rotate(2deg); }
+}
+
+/* ── Birthday animations ── */
+
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(var(--spin, 720deg)) translateX(var(--drift, 60px)); opacity: 0; }
+}
+
+@keyframes balloon-rise {
+  0%   { transform: translateY(110vh) rotate(var(--tilt, -4deg)) scale(0.7); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 0.9; }
+  100% { transform: translateY(-20vh) rotate(var(--tilt, 4deg)) scale(1); opacity: 0; }
+}
+
+@keyframes candle-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateX(0); }
+  20%       { transform: scaleY(1.25) scaleX(0.8) translateX(-1px); }
+  40%       { transform: scaleY(0.85) scaleX(1.1) translateX(1px); }
+  60%       { transform: scaleY(1.15) scaleX(0.9) translateX(-0.5px); }
+  80%       { transform: scaleY(0.9)  scaleX(1.05) translateX(0.5px); }
+}
+
+@keyframes flame-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px #ff9500) drop-shadow(0 0 8px rgba(255,149,0,0.5)); }
+  50%       { filter: drop-shadow(0 0 10px #ffd000) drop-shadow(0 0 20px rgba(255,200,0,0.7)); }
+}
+
+@keyframes candle-extinguish {
+  0%   { transform: scaleY(1); opacity: 1; }
+  30%  { transform: scaleY(1.5) scaleX(0.5); }
+  60%  { transform: scaleY(0.2) scaleX(1.4); opacity: 0.6; }
+  100% { transform: scaleY(0); opacity: 0; }
+}
+
+@keyframes smoke-rise {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0.8; }
+  100% { transform: translateY(-30px) scaleX(2.5); opacity: 0; }
+}
+
+@keyframes birthday-text-pop {
+  0%   { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+  60%  { transform: scale(1.08) rotate(1deg); opacity: 1; }
+  80%  { transform: scale(0.97) rotate(-0.5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
+  50%       { opacity: 1;    transform: scale(1.3) rotate(180deg); }
+}
+
+@keyframes firework-burst {
+  0%   { transform: scale(0); opacity: 1; }
+  50%  { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes bounce-in {
+  0%   { transform: scale(0); opacity: 0; }
+  50%  { transform: scale(1.2); opacity: 1; }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up-reveal {
+  0%   { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-15deg); }
+  75%       { transform: rotate(15deg); }
+}
